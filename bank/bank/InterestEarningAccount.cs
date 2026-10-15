@@ -1,32 +1,26 @@
 ﻿namespace bank
 {
     /// <summary>
-    /// Сберегательный счёт с начислением процентов в конце месяца.
+    /// Счёт с начислением процентов на остаток.
     /// </summary>
-    public class InterestEarningAccount: account
+    public class InterestEarningAccount : account
     {
-        /// <summary>
-        /// Создаёт сберегательный счёт.
-        /// </summary>
-        /// <param name="owner">ФИО владельца.</param>
-        /// <param name="initialBalance">Начальный баланс счёта.</param>
-        public InterestEarningAccount(string name, decimal initialBalance)
-            : base(name, initialBalance) { }
+        public InterestEarningAccount(string owner, decimal initialBalance, Status serviceLevel)
+            : base(owner, initialBalance, serviceLevel)
+        {
+        }
 
+        public InterestEarningAccount(string owner, decimal initialBalance)
+            : this(owner, initialBalance, new RegularLevel())
+        {
+        }
 
-
-        //Ключевое слово virtual позволяет в дочернем классе предоставить другую реализацию метода PerformMonthAndTransactions()
-
-        /// <summary>
-        /// Начисляет проценты на текущий баланс по ставке 2% годовых.
-        /// </summary>
         public override void PerformMonthAndTransactions()
         {
             base.PerformMonthAndTransactions();
 
-            if (balance > 0)
-                deposit(balance * 0.02m, DateTime.UtcNow, "Savings interest");
+            if (balance > 500m)
+                deposit(balance * 0.05m, DateTime.UtcNow, "Monthly interest");
         }
     }
 }
-

@@ -1,19 +1,15 @@
 ﻿namespace bank
 {
-    /// <summary>
-    /// Кредитный счёт, допускающий отрицательный баланс в пределах кредитного лимита.
-    /// </summary>
-    public class LineOfCreditAccount: account
+    public class LineOfCreditAccount : account
     {
-        /// <summary>
-        /// Создаёт кредитный счёт с указанным лимитом.
-        /// </summary>
-        /// <param name="owner">ФИО владельца.</param>
-        /// <param name="initialBalance">Начальный баланс счёта.</param>
-        /// <param name="creditLimit">Кредитный лимит (положительное число).</param>
-        public LineOfCreditAccount(string name, decimal initialBalance, decimal creditlimit): base(name, initialBalance, -creditlimit)
+        public LineOfCreditAccount(string name, decimal initialBalance, decimal creditlimit, Status serviceLevel)
+            : base(name, initialBalance, -creditlimit, serviceLevel)
         {
+        }
 
+        public LineOfCreditAccount(string name, decimal initialBalance, decimal creditlimit)
+            : this(name, initialBalance, creditlimit, new RegularLevel())
+        {
         }
 
         public override void PerformMonthAndTransactions()

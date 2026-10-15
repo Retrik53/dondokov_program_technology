@@ -12,12 +12,11 @@
         {
             if (balance > InterestSum)
             {
-                return (balance - InterestSum) / InterestRate;
+                return (balance - InterestSum) * InterestRate;
             }
-            else
-            {
-                return 0m;
-            }
+            return 0m;
         }
+
+        public override string ToString() => GetType().Name;
     }
 }
